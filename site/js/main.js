@@ -62,13 +62,30 @@
   function updateSetting(input) {
     var key = input.dataset.setting;
     var value = Math.max(0, Math.min(100, Number(input.value)));
-    if (!['bgmVolume', 'sfxVolume', 'textSpeed'].includes(key)) return;
+    if (!['bgmVolume', 'sfxVolume', 'textSpeed', 'autoPlaySpeed'].includes(key)) return;
     State.update(function (draft) { draft.settings[key] = value; }, 'setting');
     var output = root.document.querySelector('[data-value="' + key + '"]');
     if (output) output.value = String(value);
     if (key === 'bgmVolume') P.Audio.setVolume('bgm', value);
     if (key === 'sfxVolume') P.Audio.setVolume('sfx', value);
   }
+  function toggleFullscreen() {
+    var app = root.document.getElementById('app');
+    var doc = root.document;
+    if (doc.fullscreenElement) {
+      if (doc.exitFullscreen) { var exitResult = doc.exitFullscreen(); if (exitResult && exitResult.catch) exitResult.catch(function () {}); }
+      return;
+    }
+    if (!app || !app.requestFullscreen) return;
+    app.requestFullscreen().then(function () {
+      try {
+        if (root.screen && root.screen.orientation && typeof root.screen.orientation.lock === 'function') {
+          root.screen.orientation.lock('landscape').catch(function () {});
+        }
+      } catch (error) { /* 浏览器不支持方向锁定时忽略 */ }
+    }).catch(function () { /* 全屏权限不可用时忽略 */ });
+  }
+
   function handleAction(actionNode) {
     var action = actionNode.dataset.action;
     switch (action) {
@@ -84,13 +101,14 @@
       case 'characters': UI.open('characters'); break;
       case 'inventory': UI.open('inventory'); break;
       case 'attributes': UI.open('attributes'); break;
+      case 'notes': UI.open('notes'); break;
       case 'menu': UI.open('menu'); break;
       case 'menu-save': UI.open('save'); break;
       case 'menu-load': UI.open('load'); break;
       case 'save-slot': {
         var saved = Storage.saveSlot(actionNode.dataset.slot, State.snapshot());
         if (saved) {
-          UI.open('save');
+          UI.refresh();
           UI.toast('已保存至存档位 ' + actionNode.dataset.slot + '。');
         } else UI.toast('保存失败，浏览器可能已限制本地存储。');
         break;
@@ -124,6 +142,7 @@
         UI.showScreen('cover');
         break;
       case 'close-panel': UI.close(); break;
+      case 'back-page': UI.back(); break;
       case 'toggle-time': UI.toggleTime(); break;
       case 'toggle-section': {
         var target = root.document.getElementById('fold-' + actionNode.dataset.section);
@@ -135,6 +154,8 @@
         break;
       }
       case 'dialogue-next': Dialogue.advance(); break;
+      case 'toggle-autoplay': Dialogue.toggleAutoPlay(); break;
+      case 'toggle-fullscreen': toggleFullscreen(); break;
       default: break;
     }
   }
@@ -161,6 +182,7 @@
     root.document.addEventListener('click', function (event) {
       var actionNode = event.target.closest('[data-action]');
       if (actionNode) handleAction(actionNode);
+      else if (event.target.closest('#app') && !event.target.closest('#panel-host .page-content, #panel-host .map-panel, .dialogue-panel, #fullscreen-button, button, input')) UI.showFullscreenControl();
     });
     root.document.addEventListener('input', function (event) {
       if (event.target && event.target.matches('[data-setting]')) updateSetting(event.target);

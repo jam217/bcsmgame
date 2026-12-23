@@ -5,6 +5,12 @@
   // 素材统一入口。图片沿用项目提供的远程地址；若需完全离线运行，可将文件下载到 assets/images/ 后替换为相对路径。
   root.Palace.Assets = Object.freeze({
     cover: 'https://i.postimg.cc/L4VVncYm/1.png',
+    playerPortrait: 'https://i.postimg.cc/kMyyB06X/1.png',
+    ornaments: {
+      dialogue: 'https://cool-king-51ee.jam34222220han.workers.dev/',
+      cloudA: 'https://u-cdn.myrightone.com/app/puppy/feed/file/12413346/12413346-1798026676752.svg',
+      cloudB: 'https://u-cdn.myrightone.com/app/puppy/feed/file/12413346/12413346-1798026902180.svg'
+    },
     settingBackground: 'https://i.postimg.cc/zBQHgkrv/1.jpg',
     scenes: {
       outskirts: { name: '郊外', image: 'https://i.postimg.cc/Y2xxh5GK/1.png', hint: '宫墙之外，山野清寂' },

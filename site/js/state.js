@@ -8,13 +8,13 @@
     screen: 'cover',
     sceneId: 'outskirts',
     gameTime: Object.assign({}, root.Palace.Config.initialTime),
-    settings: { bgmVolume: 40, sfxVolume: 65, textSpeed: 48 },
+    settings: { bgmVolume: 40, sfxVolume: 65, textSpeed: 48, autoPlaySpeed: 50 },
     player: { name: '未命名', title: '初入宫门' },
     attributes: { reputation: 0, virtue: 0, influence: 0, funds: 0 },
     relationships: { emperor: 0, consort: 0, male: 0 },
     inventory: [],
     flags: {},
-    dialogue: { active: false, index: 0 }
+    dialogue: { active: false, index: 0, autoPlay: false }
   };
   var state = clone(initial);
 

@@ -12,7 +12,7 @@
     initialTime: {
       dynasty: '大晟',
       reign: '景和三年',
-      date: '春三月初七',
+      date: '三月 上旬',
       period: '辰时'
     }
   });
