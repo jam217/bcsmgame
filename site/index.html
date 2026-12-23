@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="古风宫廷叙事 AVG 单机原型">
+  <title>未定名</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="orientation-guard" role="status" aria-live="polite">
+    <svg viewBox="0 0 120 80" aria-hidden="true">
+      <rect x="10" y="8" width="66" height="48" rx="5"></rect>
+      <path d="M22 64h42M43 56v8M88 23l12 12-12 12M100 35H71"></path>
+    </svg>
+    <p>请将设备旋转至横屏</p>
+    <span>本游戏采用 16:9 横屏画面</span>
+  </div>
+
+  <main id="app" class="app-frame" aria-label="古风宫斗 AVG">
+    <div class="ambient-grain" aria-hidden="true"></div>
+
+    <section id="cover-screen" class="screen cover-screen is-active">
+      <img id="cover-art" class="cover-art" alt="封面场景">
+      <div class="cover-shade"></div>
+      <svg class="cloud-ornament cloud-cover" viewBox="0 0 360 100" aria-hidden="true">
+        <path d="M4 72c25-27 46-27 66 0 16-31 42-36 65-9 23-28 51-25 68 5 22-26 46-25 65-1 20-21 43-18 88 8M4 84h352M28 59c8-12 19-16 32-12M279 58c15-14 29-16 43-6"></path>
+      </svg>
+      <div class="cover-content">
+        <div class="cover-kicker"><span></span> 一卷深宫 · 半生浮沉 <span></span></div>
+        <h1 id="game-title">未定名</h1>
+        <p class="cover-subtitle">宫廷叙事 · 单机原型</p>
+        <div class="cover-rule"><i></i><span></span><i></i></div>
+        <nav class="cover-actions" aria-label="主菜单">
+          <button class="cover-button is-primary" data-action="start">开始</button>
+          <button class="cover-button" data-action="continue">继续</button>
+          <button class="cover-button is-muted" data-action="multiplayer" disabled>多人 · 暂未开放</button>
+          <button class="cover-button" data-action="settings">设置</button>
+          <button class="cover-button" data-action="update">更新</button>
+        </nav>
+        <p class="cover-version">单机测试版 <span>·</span> 0.1.0</p>
+      </div>
+      <div class="cover-corner corner-left" aria-hidden="true"></div>
+      <div class="cover-corner corner-right" aria-hidden="true"></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-label="主界面">
+      <div class="scene-backdrop">
+        <img id="scene-image" alt="当前场景">
+        <div class="scene-tint"></div>
+      </div>
+
+      <button id="time-card" class="time-card" data-action="toggle-time" aria-expanded="true">
+        <span class="time-card-mark" aria-hidden="true"></span>
+        <span id="time-details" class="time-details">
+          <strong id="time-era">大晟 · 景和三年</strong>
+          <small id="time-date">春三月初七　辰时</small>
+        </span>
+        <svg class="time-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg>
+      </button>
+
+      <div class="scene-title" id="scene-title">郊外</div>
+
+      <nav class="diamond-nav" aria-label="游戏功能">
+        <button class="diamond-button" data-action="map" aria-label="地图">
+          <span class="diamond-frame"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg><b>地图</b>
+        </button>
+        <button class="diamond-button" data-action="characters" aria-label="人物">
+          <span class="diamond-frame"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c.5-4 2.5-6 6-6s5.5 2 6 6M16 5a3 3 0 0 1 0 6m1 3c2.5.5 3.8 2.5 4 6"></path></svg><b>人物</b>
+        </button>
+        <button class="diamond-button" data-action="inventory" aria-label="背包">
+          <span class="diamond-frame"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zm4 0V6a3 3 0 0 1 6 0v2m-6 4h6"></path></svg><b>背包</b>
+        </button>
+        <button class="diamond-button" data-action="attributes" aria-label="属性">
+          <span class="diamond-frame"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-3 6h6L7 8zm10 0-3 6h6l-3-6zM8 21h8"></path></svg><b>属性</b>
+        </button>
+        <button class="diamond-button" data-action="menu" aria-label="菜单">
+          <span class="diamond-frame"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><b>菜单</b>
+        </button>
+      </nav>
+
+      <section id="dialogue-panel" class="dialogue-panel" aria-live="polite" aria-label="剧情对话" hidden>
+        <div class="dialogue-topline"><span id="dialogue-speaker">旁白</span><i></i></div>
+        <p id="dialogue-text"></p>
+        <button class="dialogue-next" data-action="dialogue-next" aria-label="继续对话">
+          <span id="dialogue-hint">点击继续</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 6 5 5 5-5"></path></svg>
+        </button>
+      </section>
+    </section>
+
+    <div id="panel-host"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <input id="import-file" class="visually-hidden" type="file" accept="application/json,.json">
+  </main>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/assets.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/dialogue.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
