@@ -222,3 +222,4 @@ button { -webkit-appearance: none; }
 /* Scroll remains available while scrollbars stay hidden. */
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
+.fullscreen-button { opacity: .85 !important; pointer-events: auto !important; color: #ead4a5 !important; }
